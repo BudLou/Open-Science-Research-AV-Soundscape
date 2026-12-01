@@ -92,22 +92,26 @@ let firebaseDoc = null;
 let user = null;
 const auth = getAuth();
 
-onAuthStateChanged(auth, (authUser) => {
-    user = authUser;
+//need to wait until auth has been gotten before proceeding
+const authReady = new Promise((resolve) => {
+    onAuthStateChanged(auth, (authUser) => {
+        user = authUser;
+        resolve();
+    });
 });
+await authReady;
 
-
-    //this loads the high score if the user is logged in, otherwise it is the sessions score
-    if (user) {
-       firebaseDoc = doc(db, "scores", user.uid);
-       const firebaseData = await getDoc(firebaseDoc);
-       best = firebaseData.exists()
-          ? firebaseData.data().highScore || 0
-          : 0;
-    } else {
-       //else it just saves to the session
-       best = Number(sessionStorage.getItem("bestScore") || 0);
-    }
+//this loads the high score if the user is logged in, otherwise it is the sessions score
+if (user) {
+    firebaseDoc = doc(db, "scores", user.uid);
+    const firebaseData = await getDoc(firebaseDoc);
+    best = firebaseData.exists()
+        ? firebaseData.data().highScore || 0
+        : 0;
+} else {
+    //else it just saves to the session
+    best = Number(sessionStorage.getItem("bestScore") || 0);
+}
 
 
 // Keeps track of the current audio search.

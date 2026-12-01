@@ -4,6 +4,14 @@
  * Uses iNaturalist to find real bird calls.
  */
 
+//import for firebase
+import {
+    doc,
+    getDoc,
+    updateDoc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
 
 /* ----------------------------------
    BIRD INFORMATION
@@ -74,7 +82,20 @@ let deck = [];
 let current = null;
 let answered = false;
 
-let best = Number(sessionStorage.getItem("bestScore") || 0);
+let best = 0;
+let firebaseDoc = null;
+
+//this loads the high score if the user is logged in, otherwise it is the sessions score
+if (user) {
+   firebaseDoc = doc(db, "scores", user.uid);
+   const firebaseData = await getDoc(firebaseDoc);
+   best = firebaseData.exists()
+      ? firebaseData.data().highScore || 0
+      : 0;
+} else {
+   //else it just saves to the session
+   best = Number(sessionStorage.getItem("bestScore") || 0);
+}
 
 // Keeps track of the current audio search.
 let currentSoundRequest = 0;
@@ -517,8 +538,8 @@ function guess(bird, button) {
 /* ----------------------------------
    FINISH GAME
 ---------------------------------- */
-
-function finish() {
+//had to make it async to use await
+async function finish() {
 
     stopBirdAudio();
 
@@ -528,12 +549,27 @@ function finish() {
     // Save the best score.
     if (score > best) {
 
-        best = score;
+       //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+       //This is where the code is for saving to firebase Don't change it
+   if (user) {
+       const firebaseData = await getDoc(firebaseDoc);
+       let firebaseScore = firebaseData.exists()
+          ? firebaseData.data().highScore || 0
+          : 0;
 
-        sessionStorage.setItem(
-            "bestScore",
-            String(best)
-        );
+       //if its higher save the new score
+       if (score > firebaseScore) {
+          best = score;
+          await setDoc(firebaseDoc, { highScore: best }, { merge: true });
+       } else {
+          best = firebaseScore;
+       }
+   } else {
+      //if not logged in then save it to session
+         best = score;
+         sessionStorage.setItem("bestScore",String(best));
+   }
+      //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
         $("best").textContent = best;
     }

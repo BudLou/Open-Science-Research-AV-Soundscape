@@ -135,6 +135,8 @@ main {
 
     display: flex;
     align-items: center;
+    margin-left: auto;
+    margin-right: auto;
 
     background-color: #ffffff;
     border: 1px solid #dadce0;

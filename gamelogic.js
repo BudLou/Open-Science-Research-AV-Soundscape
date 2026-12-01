@@ -61,6 +61,37 @@ const birdData = [
         name: "Black Skimmer",
         id: "Black Skimmer",
         image: "images/black-skimmer.jpg"
+    },
+    // i hardcoded 6 more birds in for now
+    {
+        name: "Bald Eagle",
+        id: "Bald Eagle",
+        image: "images/bald-eagle.jpg"
+    },
+    {
+        name: "Northern Cardinal",
+        id: "Northern Cardinal",
+        image: "images/northern-cardinal.jpg"
+    },
+    {
+        name: "American Robin",
+        id: "American Robin",
+        image: "images/american-robin.jpg"
+    },
+    {
+        name: "Snowy Owl",
+        id: "Snowy Owl",
+        image: "images/snowy-owl.jpg"
+    },
+    {
+        name: "Tilhi",
+        id: "Tilhi",
+        image: "images/tilhi.jpg"
+    },
+    {
+        name: "Mountain Bluebird",
+        id: "Mountain Bluebird",
+        image: "images/mountain-bluebird.jpg"
     }
 ];
 

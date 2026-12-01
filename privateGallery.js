@@ -180,10 +180,6 @@ function updateLoadMoreButton(numberOfBirds) {
     button.style.display = numberOfBirds === 40 ? "block" : "none";
 }
 
-//reloads the birds when humboldt filter is clicked
-humboldtFilter.addEventListener("change", function() {
-    loadBirds(true);
-});
 
 //go to birdSummary page for search
 gallerySearch.addEventListener("keydown", function(event) {
@@ -192,8 +188,7 @@ gallerySearch.addEventListener("keydown", function(event) {
 
         if (searchName !== "") {
             window.location.href =
-                "birdSummary.html?search=" + encodeURIComponent(searchName)
-                + "&humboldt=" + humboldtFilter.checked;
+                "birdSummary.html?search=" + encodeURIComponent(searchName);
         }
     }
 });

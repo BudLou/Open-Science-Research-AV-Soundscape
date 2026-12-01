@@ -12,7 +12,10 @@ import {
     setDoc
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 /* ----------------------------------
    BIRD INFORMATION
 ---------------------------------- */
@@ -83,19 +86,30 @@ let current = null;
 let answered = false;
 
 let best = 0;
-let firebaseDoc = null;
 
-//this loads the high score if the user is logged in, otherwise it is the sessions score
-if (user) {
-   firebaseDoc = doc(db, "scores", user.uid);
-   const firebaseData = await getDoc(firebaseDoc);
-   best = firebaseData.exists()
-      ? firebaseData.data().highScore || 0
-      : 0;
-} else {
-   //else it just saves to the session
-   best = Number(sessionStorage.getItem("bestScore") || 0);
-}
+//variables for firebase
+let firebaseDoc = null;
+let user = null;
+const auth = getAuth();
+
+onAuthStateChanged(auth, (authUser) => {
+    user = authUser;
+});
+
+//need a second wait here cus it takes a little to get the user
+setTimeout(() => {
+    //this loads the high score if the user is logged in, otherwise it is the sessions score
+    if (user) {
+       firebaseDoc = doc(db, "scores", user.uid);
+       const firebaseData = await getDoc(firebaseDoc);
+       best = firebaseData.exists()
+          ? firebaseData.data().highScore || 0
+          : 0;
+    } else {
+       //else it just saves to the session
+       best = Number(sessionStorage.getItem("bestScore") || 0);
+    }
+}, 1000);
 
 // Keeps track of the current audio search.
 let currentSoundRequest = 0;

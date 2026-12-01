@@ -90,7 +90,7 @@ body::before {
 /* Header */
 header {
     position: absolute;
-    top: 48px;
+    top: 130px;
     left: max(calc((100% - 345px) / 2), 24px);
 
     z-index: 2;
@@ -100,11 +100,13 @@ header h1 {
     font-size: 52px;
     font-weight: 400;
     margin-bottom: 10px;
+    text-align: center;
 }
 
 header p {
     font-size: 26px;
     line-height: 1.5;
+    text-align: center;
 }
 
 /* Main content */

@@ -98,7 +98,7 @@ header {
 }
 
 header h1 {
-    font-size: 52px;
+    font-size: 104px;
     font-weight: 400;
     margin-bottom: 10px;
     text-align: center;
@@ -106,7 +106,7 @@ header h1 {
 }
 
 header p {
-    font-size: 26px;
+    font-size: 52px;
     line-height: 1.5;
     text-align: center;
     width: 100%;
@@ -131,7 +131,7 @@ main {
 .search-form {
     position: relative;
     z-index: 2;
-    margin-top: 100px;
+    margin-top: 1750px;
 
     width: 430px;
     height: 60px;

@@ -93,6 +93,7 @@ header {
     top: 130px;
 
     text-align: center;
+    width: 100%;
     z-index: 2;
 }
 
@@ -101,12 +102,14 @@ header h1 {
     font-weight: 400;
     margin-bottom: 10px;
     text-align: center;
+    width: 100%;
 }
 
 header p {
     font-size: 26px;
     line-height: 1.5;
     text-align: center;
+    width: 100%;
 }
 
 /* Main content */

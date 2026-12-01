@@ -1,4 +1,9 @@
 
+import {
+    getUser,
+    onUserDataChange
+} from "./firebaseAuth.js";
+
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("bird-search");
 
@@ -28,6 +33,15 @@ const playAudioButton = document.getElementById("play-audio-button");
 
 //variable for checkbox for humboldt filter
 const checkboxFilter = document.getElementById("humboldt-filter");
+
+const signInOutButton = document.getElementById("sign-in-out-button");
+
+//log in button text
+function updateSignInOutButton() {
+    signInOutButton.textContent = getUser() ? "Sign Out" : "Sign In";
+}
+
+updateSignInOutButton();
 
 loadingMessage.style.display = "none";
 errorMessage.style.display = "none";
@@ -622,4 +636,9 @@ async function loadMoreBirds() {
         }
 
     }
+
+//for the login button to change text
+onUserDataChange(() => {
+    updateSignInOutButton();
+});
 }

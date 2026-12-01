@@ -636,9 +636,9 @@ async function loadMoreBirds() {
         }
 
     }
-
+}
 //for the login button to change text
 onUserDataChange(() => {
     updateSignInOutButton();
 });
-}
+

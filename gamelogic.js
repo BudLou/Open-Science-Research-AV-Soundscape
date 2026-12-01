@@ -4,18 +4,19 @@
  * Uses iNaturalist to find real bird calls.
  */
 
-//import for firebase
+//imports for firebase
+import { auth, db } from "./firebase.js";
+
 import {
     doc,
     getDoc,
     updateDoc,
     setDoc
-} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 import {
-    getAuth,
     onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 /* ----------------------------------
    BIRD INFORMATION
 ---------------------------------- */
@@ -90,7 +91,6 @@ let best = 0;
 //variables for firebase
 let firebaseDoc = null;
 let user = null;
-const auth = getAuth();
 
 //need to wait until auth has been gotten before proceeding
 const authReady = new Promise((resolve) => {

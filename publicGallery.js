@@ -14,6 +14,14 @@ const galleryError = document.getElementById("gallery-error");
 const galleryEmpty = document.getElementById("gallery-empty");
 const galleryDescription = document.getElementById("gallery-description");
 const gallerySearch = document.getElementById("gallery-search");
+const signInOutButton = document.getElementById("sign-in-out-button");
+
+//log in out button
+function updateSignInOutButton() {
+    signInOutButton.textContent = getUser() ? "Sign Out" : "Sign In";
+}
+
+updateSignInOutButton();
 
 // GALLERY VARIABLES
 let currentPage = 1;
@@ -229,6 +237,7 @@ onUserDataChange(() => {
     document.querySelectorAll(".save-bird-button").forEach(button => {
         updateSaveButton(button);
     });
+    updateSignInOutButton();
 });
 
 //load on page startup

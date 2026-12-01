@@ -91,7 +91,6 @@ body::before {
 header {
     position: absolute;
     top: 130px;
-    left: max(calc((100% - 345px) / 2), 24px);
 
     z-index: 2;
 }

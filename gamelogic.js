@@ -38,9 +38,9 @@ const birdData = [
         image: "images/stellers-jay.jpg"
     },
     {
-        name: "Eastern Loggerhead Shrike",
-        id: "Eastern Loggerhead Shrike",
-        image: "images/eastern-loggerhead-shrike.jpg"
+        name: "Kea",
+        id: "Kea",
+        image: "images/kea.jpg"
     },
     {
         name: "Owl Finch",
@@ -53,9 +53,9 @@ const birdData = [
         image: "images/eastern-wood-pewee.jpg"
     },
     {
-        name: "Baikal Teal",
-        id: "Baikal Teal",
-        image: "images/baikal-teal.jpg"
+        name: "Peregrine Falcon",
+        id: "Peregrine Falcon",
+        image: "images/peregrine-falcon.jpg"
     },
     {
         name: "Black Skimmer",
@@ -652,7 +652,7 @@ $("listen").addEventListener("click", playCall);
 
 // Return to the bird summary page.
 $("back").addEventListener("click", function() {
-    window.location.href = "birdSummary.html";
+    window.location.href = "index.html";
 });
 
 // Restart the game.

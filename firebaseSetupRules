@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /scores/{userId} {
+
+      function isOwner() {
+        return request.auth != null
+          && request.auth.uid == userId;
+      }
+
+      function validData(data) {
+        return data.keys().hasOnly([
+          'highScore',
+          'taxonIds',
+          'displayName',
+          'updatedAt'
+        ])
+        && data.get('highScore', 0) is int
+        && data.get('highScore', 0) >= 0
+        && data.get('taxonIds', []) is list
+        && data.get('taxonIds', []).size() <= 100;
+      }
+
+      allow read: if isOwner();
+
+      allow create: if isOwner()
+        && validData(request.resource.data);
+
+      allow update: if isOwner()
+        && validData(request.resource.data)
+        && request.resource.data.get('highScore', 0)
+          >= resource.data.get('highScore', 0);
+
+      allow delete: if false;
+    }
+
+    match /leaderboard/{userId} {
+
+      allow read: if request.auth != null;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'displayName',
+          'highScore',
+          'updatedAt'
+        ])
+        && request.resource.data.get('highScore', 0) is int
+        && request.resource.data.get('highScore', 0) >= 0;
+
+      allow delete: if false;
+    }
+  }
+}
